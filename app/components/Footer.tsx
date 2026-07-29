@@ -34,7 +34,7 @@ export default function Footer() {
   return (
     <footer className="bg-evergreen-900 text-[#cfc8b5] pt-20 pb-10">
       <Wrap>
-        <div className="grid grid-cols-[1.4fr_1fr_1fr_1fr] max-[980px]:grid-cols-2 gap-14 max-[980px]:gap-10 pb-14 border-b border-[rgba(246,239,220,0.14)]">
+        <div className="grid grid-cols-[1.4fr_1fr_1fr_1fr] max-[980px]:grid-cols-2 max-[640px]:grid-cols-1 gap-14 max-[980px]:gap-10 max-[640px]:gap-9 pb-14 border-b border-[rgba(246,239,220,0.14)]">
           <div>
             <div className="flex gap-4 items-start">
               <Image
@@ -85,13 +85,13 @@ export default function Footer() {
             ]}
           />
         </div>
-        <div className="flex justify-between items-center pt-7 text-[12.5px] text-[#8c8573]">
+        <div className="flex justify-between items-center max-[640px]:flex-col max-[640px]:items-start max-[640px]:gap-2 pt-7 text-[12.5px] text-[#8c8573]">
           <span className="font-mono text-[11px] tracking-[0.08em] uppercase">
             © 2026 Five Stone Holdings · A 501(c)(3) Nonprofit
           </span>
-          <span className="font-mono text-[11px] tracking-[0.08em] uppercase">
+          {/* <span className="font-mono text-[11px] tracking-[0.08em] uppercase">
             Soli Deo Gloria
-          </span>
+          </span> */}
         </div>
       </Wrap>
     </footer>

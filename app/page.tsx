@@ -22,8 +22,8 @@ function Stat({
     <div
       className={
         first
-          ? "pl-2"
-          : "pl-2 border-l border-rule max-[980px]:border-l-0 pl-[22px] max-[980px]:pl-2"
+          ? "pl-2 max-[640px]:pl-0 max-[640px]:text-center"
+          : "pl-2 border-l border-rule max-[980px]:border-l-0 pl-[22px] max-[980px]:pl-2 max-[640px]:pl-0 max-[640px]:text-center"
       }
     >
       <div className="font-serif font-medium text-[42px] leading-none text-evergreen-800 tracking-[-0.01em]">
@@ -94,7 +94,7 @@ export default function Home() {
 
       {/* STATS */}
       <section className="border-t border-b border-rule bg-cream-100">
-        <Wrap className="grid grid-cols-4 max-[980px]:grid-cols-2 py-[38px] gap-6 max-[980px]:gap-x-6 max-[980px]:gap-y-8">
+        <Wrap className="grid grid-cols-4 max-[980px]:grid-cols-2 max-[640px]:grid-cols-1 py-[38px] gap-6 max-[980px]:gap-x-6 max-[980px]:gap-y-8 max-[640px]:gap-y-7 max-[640px]:justify-items-center">
           <Stat first num="21" suffix="+" label="Ministry Families Supported" />
           <Stat num="$250K" suffix="+" label="Distributed in Assistance" />
           <Stat num="14" suffix="yrs" label="Walking Alongside Leaders" />

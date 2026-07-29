@@ -1,3 +1,6 @@
+"use client";
+
+import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import clsx from "clsx";
@@ -12,11 +15,38 @@ const LINKS = [
   { href: "/contact", label: "Contact", key: "contact" },
 ] as const;
 
+function MenuIcon({ open }: { open: boolean }) {
+  return (
+    <span className="relative w-5 h-[14px] block shrink-0">
+      <span
+        className={clsx(
+          "absolute left-0 top-0 w-full h-[1.5px] bg-evergreen-900 transition-transform duration-200 ease-out",
+          open && "translate-y-[6.25px] rotate-45"
+        )}
+      />
+      <span
+        className={clsx(
+          "absolute left-0 top-1/2 -translate-y-1/2 w-full h-[1.5px] bg-evergreen-900 transition-opacity duration-200 ease-out",
+          open && "opacity-0"
+        )}
+      />
+      <span
+        className={clsx(
+          "absolute left-0 bottom-0 w-full h-[1.5px] bg-evergreen-900 transition-transform duration-200 ease-out",
+          open && "-translate-y-[6.25px] -rotate-45"
+        )}
+      />
+    </span>
+  );
+}
+
 export default function Nav({
   active,
 }: {
   active: "home" | "about" | "what-we-do" | "contact";
 }) {
+  const [open, setOpen] = useState(false);
+
   return (
     <header className="sticky top-0 z-50 bg-cream-50/86 backdrop-blur-[10px] backdrop-saturate-[1.4] border-b border-[rgba(217,210,192,0.6)]">
       <Wrap className="flex items-center justify-between h-[84px]">
@@ -61,10 +91,49 @@ export default function Nav({
             </Link>
           ))}
         </nav>
-        <ButtonLink href={DONATE_LINK} arrow newTab>
+        <ButtonLink href={DONATE_LINK} arrow newTab className="max-[980px]:hidden">
           Donate
         </ButtonLink>
+        <button
+          type="button"
+          className="hidden max-[980px]:grid place-items-center w-10 h-10 -mr-2"
+          aria-label={open ? "Close menu" : "Open menu"}
+          aria-expanded={open}
+          aria-controls="mobile-nav"
+          onClick={() => setOpen((v) => !v)}
+        >
+          <MenuIcon open={open} />
+        </button>
       </Wrap>
+      {open && (
+        <nav
+          id="mobile-nav"
+          className="hidden max-[980px]:flex flex-col border-t border-[rgba(217,210,192,0.6)] px-[28px] py-2"
+          aria-label="Primary mobile"
+        >
+          {LINKS.map((link) => (
+            <Link
+              key={link.key}
+              href={link.href}
+              onClick={() => setOpen(false)}
+              className={clsx(
+                "py-3.5 text-[15px] font-medium text-ink-soft border-b border-[rgba(217,210,192,0.5)] transition-colors duration-[180ms] hover:text-evergreen-800",
+                active === link.key && "text-evergreen-800"
+              )}
+            >
+              {link.label}
+            </Link>
+          ))}
+          <ButtonLink
+            href={DONATE_LINK}
+            arrow
+            newTab
+            className="mt-4 mb-2 justify-center"
+          >
+            Donate
+          </ButtonLink>
+        </nav>
+      )}
     </header>
   );
 }
